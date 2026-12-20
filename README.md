@@ -7,7 +7,7 @@
 <br />
 
 <a href="https://github.com/RafiAlfrz/RotiMkok10ribusihsekaranghaduh">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16&duration=3200&pause=1100&color=E8A849&center=true&vCenter=true&width=780&height=36&lines=100%25+Logika+Bisnis+di+ISO+C99+(stdio.h+%26+string.h);Bubble+%7C+Selection+%7C+Insertion+Sort+%2B+Binary+Search+Manual;Sinkronisasi+Penuh+Terminal+CLI+%3C-%3E+Studio+Web+UI;Group+9+%7C+COMP6360004+Algorithm+%26+Programming+LAB" alt="LensaDesk Highlights" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16&duration=3200&pause=1100&color=E8A849&center=true&vCenter=true&width=780&height=36&lines=100%25+Logika+Bisnis+di+ISO+C99+(stdio.h+%26+string.h);Bubble+%7C+Selection+%7C+Insertion+Sort+%2B+Binary+Search+Manual;Sinkronisasi+Penuh+Terminal+CLI+%3C-%3E+Studio+Web+UI;Group+9+%7C+COMP6360004+Algorithm+%26+Programming+LEC" alt="LensaDesk Highlights" />
 </a>
 
 <!-- Live GitHub Telemetry & Contribution Badges -->
