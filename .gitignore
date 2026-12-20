@@ -1,0 +1,12 @@
+*.exe
+*.o
+*.out
+__pycache__/
+*.pyc
+.DS_Store
+.codegraph/
+web/.thumb_cache/
+selected_edit/*
+!selected_edit/.gitkeep
+revisi_foto/*
+!revisi_foto/.gitkeep
