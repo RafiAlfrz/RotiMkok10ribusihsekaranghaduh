@@ -56,13 +56,6 @@
 
 </div>
 
----
-
-> [!IMPORTANT]
-> **Prinsip "Smart C, Dumb UI" (Opsi 2):** Seluruh logika bisnis, 4 `struct`, algoritma *Sorting* manual (Bubble, Selection, Insertion), *Searching* manual (Linear & Binary Search), validasi input, CRUD, penyalinan file biner, dan *File Processing* `.txt` dijalankan **100% oleh program ISO C99 murni** (`#include <stdio.h>` & `#include <string.h>` saja — tanpa `stdlib.h`, `time.h`, `dirent.h`, `malloc`, `qsort`, maupun `bsearch`). Antarmuka web dihubungkan lewat Thin Bridge Python tanpa framework dan tanpa `.sort()` bisnis di JavaScript.
-
----
-
 ## Arsitektur "Smart C, Dumb UI"
 
 <div align="center">
