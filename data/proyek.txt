@@ -1,0 +1,4 @@
+1|Andi & Rina|Wedding|20261225|20261230|JOB-001_Andi_Rina|4|2|0|1|4500000|0|2000000|-|foto_master
+2|Budi Santoso|Wisuda|20261222|20261223|JOB-002_Budi_Santoso|3|1|1|3|1200000|0|0|-|foto_master
+3|Citra Dewi|Prewedding|20261215|20261218|JOB-003_Citra_Dewi|5|2|0|2|3000000|0|3000000|https://drive.demo/job-003-preview|foto_master
+4|Dinda & Raka|Engagement|20261228|20270104|JOB-004_Dinda_Raka|5|2|0|0|2200000|0|500000|-|-
