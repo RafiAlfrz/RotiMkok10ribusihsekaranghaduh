@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 325" width="100%" role="img" aria-label="Arsitektur Smart C, Dumb UI - LensaDesk">
+  <title>Arsitektur Opsi 2: Smart C, Dumb UI — LensaDesk</title>
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#132026"/>
+      <stop offset="100%" stop-color="#1B2E36"/>
+    </linearGradient>
+
+    <linearGradient id="coreCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B4955"/>
+      <stop offset="100%" stop-color="#13343D"/>
+    </linearGradient>
+
+    <linearGradient id="nodeCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22353E"/>
+      <stop offset="100%" stop-color="#18272E"/>
+    </linearGradient>
+
+    <pattern id="archGrid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#E4EFF2" fill-opacity="0.08"/>
+    </pattern>
+
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E8A849"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5EEAD4"/>
+    </marker>
+  </defs>
+
+  <style>
+    .flow-fwd {
+      stroke-dasharray: 7 7;
+      animation: dashFwd 1.4s linear infinite;
+    }
+    .flow-rev {
+      stroke-dasharray: 7 7;
+      animation: dashRev 1.4s linear infinite;
+    }
+    .core-glow {
+      animation: corePulse 3s ease-in-out infinite;
+    }
+    @keyframes dashFwd {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes dashRev {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 28; }
+    }
+    @keyframes corePulse {
+      0%, 100% { stroke-opacity: 0.65; }
+      50% { stroke-opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-fwd, .flow-rev, .core-glow { animation: none !important; }
+    }
+  </style>
+
+  <!-- Canvas -->
+  <rect x="6" y="6" width="1188" height="313" rx="20" fill="url(#archBg)" stroke="#32515D" stroke-width="1.5"/>
+  <rect x="6" y="6" width="1188" height="313" rx="20" fill="url(#archGrid)"/>
+
+  <!-- Header Strip -->
+  <text x="36" y="42" fill="#F8DDA6" font-family="'Consolas','SFMono-Regular',monospace" font-size="13" font-weight="700" letter-spacing="1.4">ARSITEKTUR OPSI 2 · SMART C, DUMB UI</text>
+  <rect x="926" y="22" width="238" height="26" rx="13" fill="#13252C" stroke="#5EEAD4" stroke-opacity="0.4"/>
+  <circle cx="944" cy="35" r="4" fill="#E8A849"/>
+  <text x="955" y="39" fill="#D4E7ED" font-family="'Consolas','SFMono-Regular',monospace" font-size="11">Request</text>
+  <circle cx="1032" cy="35" r="4" fill="#5EEAD4"/>
+  <text x="1043" y="39" fill="#D4E7ED" font-family="'Consolas','SFMono-Regular',monospace" font-size="11">Response / Sync</text>
+
+  <!-- NODE 1: Browser Web UI -->
+  <g>
+    <rect x="34" y="72" width="224" height="156" rx="16" fill="url(#nodeCard)" stroke="#496D7A" stroke-width="1.4"/>
+    <rect x="48" y="86" width="98" height="22" rx="11" fill="#E8A849" fill-opacity="0.16" stroke="#E8A849" stroke-opacity="0.45"/>
+    <text x="97" y="101" text-anchor="middle" fill="#F8DDA6" font-family="'Consolas','SFMono-Regular',monospace" font-size="10.5" font-weight="700">PRESENTATION</text>
+    <text x="48" y="132" fill="#FBF8F3" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="700">Web UI Vanilla</text>
+    <text x="48" y="153" fill="#A9C4CC" font-family="'Consolas','SFMono-Regular',monospace" font-size="11.5">web/index.html</text>
+    <text x="48" y="170" fill="#A9C4CC" font-family="'Consolas','SFMono-Regular',monospace" font-size="11.5">style.css · app.js</text>
+    <line x1="48" y1="184" x2="244" y2="184" stroke="#35525E" stroke-width="1"/>
+    <text x="48" y="203" fill="#5EEAD4" font-family="'Segoe UI',Arial,sans-serif" font-size="11.5">0 Framework · 0 .sort()</text>
+    <text x="48" y="218" fill="#8FB0BA" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Lightbox &amp; Contact Sheet</text>
+  </g>
+
+  <!-- CONNECTOR 1 -> 2 -->
+  <g>
+    <line class="flow-fwd" x1="262" y1="132" x2="322" y2="132" stroke="#E8A849" stroke-width="2.2" marker-end="url(#arrowGold)"/>
+    <text x="292" y="122" text-anchor="middle" fill="#F8DDA6" font-family="'Consolas',monospace" font-size="10.5" font-weight="600">HTTP</text>
+    <line class="flow-rev" x1="326" y1="168" x2="266" y2="168" stroke="#5EEAD4" stroke-width="2.2" marker-end="url(#arrowTeal)"/>
+    <text x="296" y="185" text-anchor="middle" fill="#5EEAD4" font-family="'Consolas',monospace" font-size="10.5" font-weight="600">JSON</text>
+    <circle r="3.5" fill="#F8DDA6">
+      <animate attributeName="cx" values="262;320" dur="1.5s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="132;132" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- NODE 2: Thin Bridge Python -->
+  <g>
+    <rect x="330" y="72" width="224" height="156" rx="16" fill="url(#nodeCard)" stroke="#496D7A" stroke-width="1.4"/>
+    <rect x="344" y="86" width="96" height="22" rx="11" fill="#5EEAD4" fill-opacity="0.14" stroke="#5EEAD4" stroke-opacity="0.45"/>
+    <text x="392" y="101" text-anchor="middle" fill="#5EEAD4" font-family="'Consolas','SFMono-Regular',monospace" font-size="10.5" font-weight="700">THIN BRIDGE</text>
+    <text x="344" y="132" fill="#FBF8F3" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="700">Python Bridge</text>
+    <text x="344" y="153" fill="#A9C4CC" font-family="'Consolas','SFMono-Regular',monospace" font-size="11.5">web/server.py</text>
+    <text x="344" y="170" fill="#A9C4CC" font-family="'Consolas','SFMono-Regular',monospace" font-size="11.5">http.server · subprocess</text>
+    <line x1="344" y1="184" x2="540" y2="184" stroke="#35525E" stroke-width="1"/>
+    <text x="344" y="203" fill="#F8DDA6" font-family="'Segoe UI',Arial,sans-serif" font-size="11.5">OS Folder Picker &amp; Scan</text>
+    <text x="344" y="218" fill="#8FB0BA" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Safe Preview &amp; Thumb Cache</text>
+  </g>
+
+  <!-- CONNECTOR 2 -> 3 -->
+  <g>
+    <line class="flow-fwd" x1="558" y1="132" x2="618" y2="132" stroke="#E8A849" stroke-width="2.2" marker-end="url(#arrowGold)"/>
+    <text x="588" y="122" text-anchor="middle" fill="#F8DDA6" font-family="'Consolas',monospace" font-size="10.5" font-weight="600">stdin</text>
+    <line class="flow-rev" x1="622" y1="168" x2="562" y2="168" stroke="#5EEAD4" stroke-width="2.2" marker-end="url(#arrowTeal)"/>
+    <text x="592" y="185" text-anchor="middle" fill="#5EEAD4" font-family="'Consolas',monospace" font-size="10.5" font-weight="600">stdout</text>
+    <circle r="3.5" fill="#F8DDA6">
+      <animate attributeName="cx" values="558;616" dur="1.5s" begin="0.35s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="132;132" dur="1.5s" begin="0.35s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- NODE 3: CORE ENGINE ISO C99 (Highlighted Centerpiece) -->
+  <g>
+    <rect class="core-glow" x="626" y="64" width="256" height="172" rx="18" fill="url(#coreCard)" stroke="#E8A849" stroke-width="2.4"/>
+    <rect x="642" y="80" width="136" height="22" rx="11" fill="#E8A849"/>
+    <text x="710" y="95" text-anchor="middle" fill="#13252C" font-family="'Consolas','SFMono-Regular',monospace" font-size="10.5" font-weight="700">100% LOGIKA BISNIS</text>
+    <text x="642" y="128" fill="#FBF8F3" font-family="'Georgia','Times New Roman',serif" font-size="20" font-weight="700">Core ISO C99 Engine</text>
+    <text x="642" y="149" fill="#F8DDA6" font-family="'Consolas','SFMono-Regular',monospace" font-size="11.5">program.exe (src/*.c)</text>
+    <line x1="642" y1="162" x2="866" y2="162" stroke="#F8DDA6" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="642" y="181" fill="#E4EFF2" font-family="'Segoe UI',Arial,sans-serif" font-size="11.8">• Bubble, Selection &amp; Insertion Sort</text>
+    <text x="642" y="199" fill="#E4EFF2" font-family="'Segoe UI',Arial,sans-serif" font-size="11.8">• Linear &amp; Binary Search Manual</text>
+    <text x="642" y="217" fill="#5EEAD4" font-family="'Consolas',monospace" font-size="11">Hanya stdio.h &amp; string.h</text>
+  </g>
+
+  <!-- CONNECTOR 3 -> 4 -->
+  <g>
+    <line class="flow-fwd" x1="886" y1="132" x2="946" y2="132" stroke="#E8A849" stroke-width="2.2" marker-end="url(#arrowGold)"/>
+    <text x="916" y="122" text-anchor="middle" fill="#F8DDA6" font-family="'Consolas',monospace" font-size="10.5" font-weight="600">write</text>
+    <line class="flow-rev" x1="950" y1="168" x2="890" y2="168" stroke="#5EEAD4" stroke-width="2.2" marker-end="url(#arrowTeal)"/>
+    <text x="920" y="185" text-anchor="middle" fill="#5EEAD4" font-family="'Consolas',monospace" font-size="10.5" font-weight="600">read</text>
+    <circle r="3.5" fill="#F8DDA6">
+      <animate attributeName="cx" values="886;944" dur="1.5s" begin="0.7s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="132;132" dur="1.5s" begin="0.7s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- NODE 4: Persistent File Storage -->
+  <g>
+    <rect x="954" y="72" width="212" height="156" rx="16" fill="url(#nodeCard)" stroke="#496D7A" stroke-width="1.4"/>
+    <rect x="968" y="86" width="110" height="22" rx="11" fill="#E05A47" fill-opacity="0.18" stroke="#E05A47" stroke-opacity="0.5"/>
+    <text x="1023" y="101" text-anchor="middle" fill="#FCEAE6" font-family="'Consolas','SFMono-Regular',monospace" font-size="10.5" font-weight="700">PERSISTENCE</text>
+    <text x="968" y="132" fill="#FBF8F3" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="700">File Processing</text>
+    <text x="968" y="153" fill="#A9C4CC" font-family="'Consolas','SFMono-Regular',monospace" font-size="11.2">proyek · foto · revisi</text>
+    <text x="968" y="170" fill="#A9C4CC" font-family="'Consolas','SFMono-Regular',monospace" font-size="11.2">transaksi · tanggal.txt</text>
+    <line x1="968" y1="184" x2="1152" y2="184" stroke="#35525E" stroke-width="1"/>
+    <text x="968" y="203" fill="#F8DDA6" font-family="'Segoe UI',Arial,sans-serif" font-size="11.5">Salin File Fisik Biner</text>
+    <text x="968" y="218" fill="#8FB0BA" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Selected_Edit/ &amp; Revisi/</text>
+  </g>
+
+  <!-- Bottom Direct CLI Proof Bar -->
+  <g>
+    <rect x="34" y="256" width="1132" height="44" rx="12" fill="#101C21" stroke="#2D4A54" stroke-width="1.2"/>
+    <text x="56" y="283" fill="#5EEAD4" font-family="'Consolas','SFMono-Regular',monospace" font-size="12.5" font-weight="700">&gt;_ MODE TERMINAL CLI LANGSUNG:</text>
+    <text x="308" y="283" fill="#E4EFF2" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5">Jalankan <tspan font-family="'Consolas',monospace" fill="#F8DDA6">./program.exe</tspan> tanpa Python/Browser — data <tspan font-family="'Consolas',monospace" fill="#F8DDA6">data/*.txt</tspan> otomatis sinkron 2 arah dengan Web UI</text>
+    <!-- Upward dashed arrow pointing to Core C99 -->
+    <line class="flow-fwd" x1="754" y1="256" x2="754" y2="239" stroke="#5EEAD4" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  </g>
+</svg>
