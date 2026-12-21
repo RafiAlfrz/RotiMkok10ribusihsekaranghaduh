@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LensaDesk · Manajemen Proyek Fotografer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="horizon-backdrop" aria-hidden="true">
+    <svg class="horizon-wave horizon-wave-back" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="hWaveBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E5D2BC" stop-opacity="0.68"/>
+          <stop offset="100%" stop-color="#F3E8D8" stop-opacity="0.18"/>
+        </linearGradient>
+      </defs>
+      <path d="M 0 0 L 1440 0 L 1440 165 C 1220 220 960 115 710 155 C 460 195 220 110 0 170 Z" fill="url(#hWaveBack)"/>
+    </svg>
+    <svg class="horizon-wave horizon-wave-mid" viewBox="0 0 1440 180" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="hWaveMid" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#C9D9D7" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#F5EFE6" stop-opacity="0.06"/>
+        </linearGradient>
+      </defs>
+      <path d="M 0 0 L 1440 0 L 1440 120 C 1180 170 920 78 660 122 C 390 168 180 90 0 132 Z" fill="url(#hWaveMid)"/>
+    </svg>
+    <div class="horizon-sun-glow"></div>
+  </div>
+
+  <div class="mobile-topbar">
+    <div class="mobile-brand">
+      <div class="brand-emblem brand-emblem-sm" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="7.5" stroke="#13343D" stroke-width="2.1"/>
+          <circle cx="12" cy="12" r="3.2" fill="#1B4955"/>
+          <circle cx="19" cy="5" r="1.8" fill="#C85A44"/>
+        </svg>
+      </div>
+      <span class="mobile-brand-name">LensaDesk</span>
+    </div>
+    <button id="btn-mobile-menu" type="button" class="mobile-menu-btn" aria-controls="studio-rail" aria-expanded="false" aria-label="Buka navigasi studio">Menu 01-05</button>
+  </div>
+
+  <div id="rail-backdrop" class="rail-backdrop" hidden></div>
+
+  <div class="studio-shell">
+    <aside id="studio-rail" class="studio-rail" aria-label="Navigasi Studio">
+      <div class="rail-top-group">
+        <div class="rail-brand">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="7.5" stroke="#13343D" stroke-width="2.1"/>
+              <path d="M12 4.8L15.1 9.4M19.2 12L14.6 15.1M12 19.2L8.9 14.6M4.8 12L9.4 8.9" stroke="#13343D" stroke-width="1.35" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="3" fill="#1B4955"/>
+              <circle cx="19.2" cy="4.8" r="1.7" fill="#C85A44"/>
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <div class="brand-name">LensaDesk</div>
+            <div class="brand-sub">Studio Fotografer · Group 9</div>
+          </div>
+          <button id="btn-close-rail" type="button" class="rail-mobile-close" aria-label="Tutup menu">&times;</button>
+        </div>
+
+        <form id="form-tanggal" class="rail-date-widget" autocomplete="off">
+          <label class="rail-widget-label" for="input-tanggal-hari-ini">Tanggal Hari Ini (Menu 6)</label>
+          <div class="rail-date-row">
+            <input
+              id="input-tanggal-hari-ini"
+              name="tanggal"
+              type="text"
+              inputmode="numeric"
+              maxlength="8"
+              placeholder="YYYYMMDD"
+              class="rail-date-input mono"
+              required
+            >
+            <button id="btn-simpan-tanggal" type="submit" class="rail-date-btn">Simpan</button>
+          </div>
+        </form>
+
+        <nav class="rail-nav" aria-label="Menu Utama">
+          <button type="button" class="nav-item is-active" data-view="dashboard">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="8" height="8" rx="2"/>
+                <rect x="13" y="3" width="8" height="5" rx="2"/>
+                <rect x="13" y="10" width="8" height="11" rx="2"/>
+                <rect x="3" y="13" width="8" height="8" rx="2"/>
+              </svg>
+            </span>
+            <span class="nav-label">Dashboard</span>
+            <span class="nav-code mono">01</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="jadwal">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/>
+                <path d="M8 2.5V6M16 2.5V6M3 10H21"/>
+                <path d="M8 14H12M8 17.5H15"/>
+              </svg>
+            </span>
+            <span class="nav-label">Jadwal &amp; Booking</span>
+            <span class="nav-code mono">02</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="foto">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="4" width="19" height="16" rx="2.5"/>
+                <path d="M7 4V20M17 4V20M2.5 9H7M2.5 15H7M17 9H21.5M17 15H21.5"/>
+                <circle cx="12" cy="12" r="2.2"/>
+              </svg>
+            </span>
+            <span class="nav-label">Sortir File Foto</span>
+            <span class="nav-code mono">03</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="editing">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6H14M18 6H20M14 4V8"/>
+                <path d="M4 12H8M12 12H20M8 10V14"/>
+                <path d="M4 18H15M19 18H20M15 16V20"/>
+              </svg>
+            </span>
+            <span class="nav-label">Editing &amp; Revisi</span>
+            <span class="nav-code mono">04</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="keuangan">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+                <path d="M2.5 10H21.5"/>
+                <path d="M7 15H11"/>
+              </svg>
+            </span>
+            <span class="nav-label">Keuangan &amp; WA</span>
+            <span class="nav-code mono">05</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="rail-footer">
+        <p class="rail-motto">Fokus pada karya, biar Engine C menjaga jadwal &amp; tagihan.</p>
+        <div class="engine-card">
+          <div class="engine-card-top">
+            <span id="engine-status-dot" class="status-dot is-live" aria-hidden="true"></span>
+            <div class="engine-card-info">
+              <div class="engine-title">Engine C Live · program.exe</div>
+              <div id="engine-status-label" class="engine-sub mono">Siap menerima perintah</div>
+            </div>
+          </div>
+          <div id="engine-last-call" class="engine-last-call mono">Menunggu perintah...</div>
+          <button id="btn-open-engine" type="button" class="engine-btn">Lihat Output C</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="studio-main-wrap">
+      <header class="canvas-header">
+        <div class="canvas-header-left">
+          <div id="view-eyebrow" class="view-eyebrow">Menu 01 · Ringkasan Studio</div>
+          <h1 id="view-title" class="view-title">Dashboard Studio</h1>
+          <p id="view-subtitle" class="view-subtitle">Ringkasan beban kerja, pemotretan terdekat, deadline editing, dan status tagihan langsung dari engine C.</p>
+        </div>
+        <div class="canvas-header-right">
+          <div class="header-date-badge">
+            <span class="header-date-label">Hari Ini:</span>
+            <span id="header-date-pill" class="header-date-value mono">-</span>
+          </div>
+          <button id="btn-refresh-view" type="button" class="btn btn-secondary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <path d="M21 3v6h-6"/>
+            </svg>
+            <span>Muat Ulang</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="canvas-body">
+        <div id="global-error-banner" class="alert-banner alert-crimson" hidden role="alert">
+          <div class="alert-banner-icon" aria-hidden="true">!</div>
+          <div class="alert-banner-content">
+            <div class="alert-banner-title">Gagal Terhubung ke Thin Bridge / Engine C</div>
+            <div id="global-error-text" class="alert-banner-desc">Pastikan python web/server.py aktif dan program.exe tersedia, lalu coba muat ulang.</div>
+          </div>
+          <div class="alert-banner-actions">
+            <button id="btn-retry-load" type="button" class="btn btn-danger btn-sm">Coba Muat Ulang</button>
+            <button id="btn-error-open-engine" type="button" class="btn btn-crimson-outline btn-sm">Lihat Log Engine C</button>
+          </div>
+        </div>
+
+        <section id="view-dashboard" class="view-section is-active" aria-label="Dashboard Studio">
+          <div id="dashboard-overload-banner" class="alert-banner alert-amber" hidden>
+            <div class="alert-banner-icon alert-icon-amber" aria-hidden="true">!</div>
+            <div class="alert-banner-content">
+              <div class="alert-banner-title">Peringatan Beban Kerja Studio: OVERLOAD</div>
+              <div id="dashboard-overload-text" class="alert-banner-desc"></div>
+            </div>
+            <button type="button" class="btn btn-amber-outline btn-sm" data-goto="editing">Cek Antrean Editing</button>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-card metric-optical">
+              <div class="metric-content">
+                <div class="metric-label">Editing Aktif</div>
+                <div id="metric-aktif" class="metric-value">-</div>
+                <div id="metric-aktif-sub" class="metric-sub">Memuat ringkasan...</div>
+              </div>
+              <svg class="kpi-wave" viewBox="0 0 270 52" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 0 24 C 60 4 125 36 185 16 C 225 4 252 14 270 18 L 270 52 L 0 52 Z" fill="rgba(108, 164, 181, 0.22)"/>
+                <path d="M 0 32 C 72 48 148 16 222 32 C 245 37 260 32 270 28 L 270 52 L 0 52 Z" fill="rgba(27, 73, 85, 0.24)"/>
+              </svg>
+            </article>
+
+            <article class="metric-card metric-crimson">
+              <div class="metric-content">
+                <div class="metric-label">Deadline Kritis</div>
+                <div class="metric-split">
+                  <span class="split-item split-crimson"><strong id="metric-terlambat">-</strong> Terlambat</span>
+                  <span class="split-sep">·</span>
+                  <span class="split-item split-amber"><strong id="metric-mepet">-</strong> Mepet</span>
+                </div>
+                <div id="metric-aman-sub" class="metric-sub metric-sub-sage">Aman: - proyek</div>
+              </div>
+              <svg class="kpi-wave" viewBox="0 0 270 52" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 0 18 C 65 38 135 6 205 22 C 235 28 255 18 270 14 L 270 52 L 0 52 Z" fill="rgba(227, 155, 131, 0.26)"/>
+                <path d="M 0 36 C 62 18 140 44 218 24 C 242 18 258 24 270 29 L 270 52 L 0 52 Z" fill="rgba(200, 90, 68, 0.25)"/>
+              </svg>
+            </article>
+
+            <article class="metric-card metric-amber">
+              <div class="metric-content">
+                <div class="metric-label">Proyek Tahap Revisi</div>
+                <div id="metric-revisi" class="metric-value metric-value-amber">-</div>
+                <div class="metric-sub metric-sub-amber">Menunggu finalisasi revisi klien</div>
+              </div>
+              <svg class="kpi-wave" viewBox="0 0 270 52" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 0 26 C 68 8 132 32 195 14 C 230 4 254 14 270 18 L 270 52 L 0 52 Z" fill="rgba(245, 201, 123, 0.28)"/>
+                <path d="M 0 28 C 74 44 146 20 218 34 C 244 39 258 32 270 28 L 270 52 L 0 52 Z" fill="rgba(232, 168, 73, 0.26)"/>
+              </svg>
+            </article>
+
+            <article class="metric-card metric-sage">
+              <div class="metric-content">
+                <div class="metric-label">Total Piutang</div>
+                <div id="metric-piutang" class="metric-value metric-value-money">-</div>
+                <div id="metric-masuk-sub" class="metric-sub metric-sub-sage">Masuk: -</div>
+              </div>
+              <svg class="kpi-wave" viewBox="0 0 270 52" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 0 18 C 58 34 134 8 202 22 C 234 28 256 16 270 12 L 270 52 L 0 52 Z" fill="rgba(129, 184, 158, 0.28)"/>
+                <path d="M 0 36 C 70 18 148 42 220 26 C 244 21 258 26 270 30 L 270 52 L 0 52 Z" fill="rgba(47, 122, 93, 0.25)"/>
+              </svg>
+            </article>
+          </div>
+
+          <div class="dashboard-split">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Jadwal Pemotretan Terdekat</h2>
+                  <p class="panel-desc">Diurutkan oleh Bubble Sort engine C berdasarkan tanggal pemotretan</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-goto="jadwal">Kelola Jadwal</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Klien &amp; Job</th>
+                      <th>Tgl Foto</th>
+                      <th>Deadline</th>
+                      <th>Tahap</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-dashboard-jadwal">
+                    <tr><td colspan="5" class="table-empty">Memuat data dari engine C...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Peringatan Deadline</h2>
+                  <p class="panel-desc">Prioritas terlambat atau mepet (&le; 3 hari)</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-goto="editing">Buka Antrean</button>
+              </div>
+              <div id="dashboard-deadline-ring" class="deadline-ring-well" aria-label="Proporsi beban deadline aktif"></div>
+              <div id="list-dashboard-deadline" class="deadline-list">
+                <div class="empty-state">Memuat data deadline...</div>
+              </div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Proyek dalam Tahap Revisi</h2>
+                <p class="panel-desc">Pantau batas revisi gratis, deadline terbaru, dan sisa tagihan klien</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-goto="editing">Kelola Revisi</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nama Klien</th>
+                    <th>Revisi</th>
+                    <th>Deadline</th>
+                    <th>Sisa Tagihan</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-dashboard-revisi">
+                  <tr><td colspan="5" class="table-empty">Memuat data revisi...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="view-jadwal" class="view-section" aria-label="Jadwal dan Booking">
+          <article class="panel">
+            <div class="panel-header panel-header-wrap">
+              <div>
+                <div class="panel-title-row">
+                  <h2 class="panel-title">Daftar Jadwal &amp; Booking Job</h2>
+                  <span id="jadwal-count-badge" class="count-pill mono">0 proyek</span>
+                </div>
+                <p class="panel-desc">Urutan tanggal foto terdekat langsung dari Bubble Sort di engine C (tie-break ID proyek)</p>
+              </div>
+              <button id="btn-tambah-jadwal" type="button" class="btn btn-primary">+ Tambah Job Baru</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table data-table-jadwal">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Klien &amp; Folder</th>
+                    <th>Jenis Job</th>
+                    <th>Tgl Foto</th>
+                    <th>Deadline</th>
+                    <th>Kuota</th>
+                    <th>Revisi</th>
+                    <th>Biaya Total</th>
+                    <th>Status</th>
+                    <th class="col-actions">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-jadwal">
+                  <tr><td colspan="10" class="table-empty">Memuat daftar jadwal...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <div class="algo-info-strip">
+            <span>Engine C (src/jadwal.c): Linear Search Anti-Bentrok · Bubble Sort Tgl Foto Asc · Binary Search Update/Delete · Array Shifting Cascade Delete</span>
+            <span id="jadwal-capacity-label" class="mono algo-info-cap">Kapasitas: 0 / 100 proyek</span>
+          </div>
+        </section>
+
+        <section id="view-foto" class="view-section" aria-label="Sortir File Foto">
+          <div class="studio-toolbar">
+            <div class="toolbar-field">
+              <label for="select-foto-proyek" class="toolbar-label">Proyek Aktif</label>
+              <select id="select-foto-proyek" class="input-select"></select>
+            </div>
+            <div class="subtab-bar" role="tablist" aria-label="Alat Sortir Foto">
+              <button type="button" class="subtab-btn is-active" data-subtab="contact" role="tab" aria-selected="true">Contact Sheet &amp; Sortir</button>
+              <button type="button" class="subtab-btn" data-subtab="cari" role="tab" aria-selected="false">Cari Cepat (Binary Search)</button>
+              <button type="button" class="subtab-btn" data-subtab="ringkasan" role="tab" aria-selected="false">Ringkasan &amp; Riwayat</button>
+            </div>
+            <button id="btn-tambah-foto" type="button" class="btn btn-primary">+ Tambah Foto</button>
+          </div>
+
+          <div id="foto-panel-contact" class="foto-subpanel is-active">
+            <article class="folder-link-bar">
+              <div class="folder-link-info">
+                <div class="folder-link-eyebrow">Folder Sumber Foto Proyek</div>
+                <div id="foto-folder-aktif" class="folder-path-display mono">Belum terhubung (pilih folder foto di komputer)</div>
+              </div>
+              <div class="folder-link-controls">
+                <input id="input-folder-sumber" type="text" class="input-text mono folder-path-input" placeholder="Contoh: D:/Foto_Klien/Wedding_Andi" aria-label="Path folder sumber foto proyek">
+                <button id="btn-pilih-folder" type="button" class="btn btn-secondary">Pilih Folder...</button>
+                <button id="btn-hubungkan-folder" type="button" class="btn btn-primary">Hubungkan &amp; Scan</button>
+                <button id="btn-scan-ulang-folder" type="button" class="btn btn-ghost" hidden>Scan Ulang</button>
+              </div>
+            </article>
+
+            <div class="lightbox-workspace">
+              <div class="contact-sheet-column">
+                <div class="contact-sheet-bezel">
+                  <div class="contact-sheet-board">
+                    <div class="contact-sheet-head">
+                      <div>
+                        <div class="contact-sheet-kicker mono">FILM CONTACT SHEET · FOTO_MASTER</div>
+                        <div id="contact-sheet-meta" class="contact-sheet-meta">Memuat katalog foto...</div>
+                      </div>
+                      <button id="btn-clear-selection" type="button" class="btn-darkroom-ghost" hidden>Kosongkan Pilihan</button>
+                    </div>
+                    <div class="contact-sheet-hint">Klik kartu frame foto untuk menambah/menghapus kode sortir. Gunakan tombol Zoom untuk pratinjau full-res (thumb=0).</div>
+                    <div class="contact-controls-bar">
+                      <input id="input-foto-search" type="search" class="darkroom-input mono" placeholder="Cari kode / nama file di C..." aria-label="Cari kode atau nama file foto">
+                      <select id="select-foto-sort" class="darkroom-select" aria-label="Urutkan katalog foto">
+                        <option value="1">Urut: Kode A-Z (C)</option>
+                        <option value="2">Urut: Kode Z-A (C)</option>
+                        <option value="3">Urut: Tanggal Terbaru (C)</option>
+                        <option value="4">Urut: Tanggal Terlama (C)</option>
+                        <option value="5">Urut: Ukuran Terbesar (C)</option>
+                        <option value="6">Urut: Nama File A-Z (C)</option>
+                      </select>
+                      <select id="select-foto-filter-format" class="darkroom-select" aria-label="Filter format">
+                        <option value="0">Format: Semua</option>
+                        <option value="2">Format: JPG</option>
+                        <option value="1">Format: RAW</option>
+                      </select>
+                      <select id="select-foto-filter-status" class="darkroom-select" aria-label="Filter status">
+                        <option value="0">Status: Semua</option>
+                        <option value="1">Status: Master</option>
+                        <option value="2">Status: Selected_Edit</option>
+                        <option value="3">Status: Revisi</option>
+                      </select>
+                    </div>
+                    <div id="contact-sheet-grid" class="contact-sheet-grid" tabindex="0" aria-label="Grid pilihan foto 3x2 dapat digulir">
+                      <div class="darkroom-empty">Memuat frame foto...</div>
+                    </div>
+                    <div id="contact-sheet-pagination" class="contact-pagination" hidden></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sortir-column">
+                <article class="panel panel-sticky">
+                  <div class="panel-header">
+                    <div>
+                      <h2 class="panel-title">Sortir Otomatis (+ Salin Fisik)</h2>
+                      <p class="panel-desc">Engine C memfilter kode unik via Binary Search, mengecek kuota, dan menyalin biner ke <code class="inline-code">&lt;folderSumber&gt;/Selected_Edit/</code>.</p>
+                    </div>
+                  </div>
+                  <form id="form-sortir-foto" class="panel-form" autocomplete="off">
+                    <div class="form-group">
+                      <label for="select-sortir-proyek" class="form-label">Proyek Target Sortir</label>
+                      <select id="select-sortir-proyek" class="input-select" required></select>
+                    </div>
+
+                    <div class="form-group">
+                      <div class="form-label-row">
+                        <label for="input-sortir-kode" class="form-label">Daftar Kode Foto Pilihan Klien</label>
+                        <button id="btn-clear-kode" type="button" class="link-btn">Bersihkan</button>
+                      </div>
+                      <textarea
+                        id="input-sortir-kode"
+                        rows="3"
+                        class="input-textarea mono"
+                        placeholder="Contoh: 0142, 0155, 0142, 9999"
+                        required
+                      ></textarea>
+                      <div class="form-hint">Pisahkan kode dengan koma atau spasi. Duplikat dibersihkan oleh engine C.</div>
+                    </div>
+
+                    <div class="form-group">
+                      <span class="form-label">Filter Format File</span>
+                      <div class="segmented-control" role="group" aria-label="Filter Format">
+                        <button type="button" class="seg-btn" data-format="RAW">RAW</button>
+                        <button type="button" class="seg-btn" data-format="JPG">JPG</button>
+                        <button type="button" class="seg-btn is-active" data-format="SEMUA">Semua</button>
+                      </div>
+                    </div>
+
+                    <button id="btn-run-sortir" type="submit" class="btn btn-primary btn-block">Jalankan Sortir di C</button>
+                    <button id="btn-open-sortir-result" type="button" class="btn btn-secondary btn-sm btn-block" hidden>Lihat Laporan Hasil Sortir Terakhir</button>
+                  </form>
+                </article>
+              </div>
+            </div>
+
+            <div id="sortir-result-backdrop" class="modal-backdrop" hidden>
+              <article id="sortir-result-section" class="panel panel-sortir-result" role="dialog" aria-modal="true" aria-labelledby="sortir-result-title" hidden>
+                <div class="panel-header">
+                  <div>
+                    <h2 id="sortir-result-title" class="panel-title">Laporan Hasil Sortir Engine C</h2>
+                    <p class="panel-desc">Pratinjau langsung file fisik yang berhasil disalin ke subfolder <code class="inline-code">&lt;folderSumber&gt;/Selected_Edit/</code></p>
+                  </div>
+                  <div class="inline-controls">
+                    <span id="sortir-result-badge" class="status-pill pill-sage">Sortir Selesai</span>
+                    <button id="btn-close-sortir-result" type="button" class="btn-icon-close" aria-label="Tutup laporan sortir">&times;</button>
+                  </div>
+                </div>
+
+                <div id="sortir-laporan-grid" class="stat-strip-grid"></div>
+
+                <div id="sortir-preview-block" class="preview-strip-wrap" hidden>
+                  <div class="subsection-title">Pratinjau Fisik Tersalin (<code class="inline-code">Selected_Edit/</code>)</div>
+                  <div id="sortir-preview-strip" class="selected-strip"></div>
+                </div>
+
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>ID Foto</th>
+                        <th>Kode</th>
+                        <th>Nama File</th>
+                        <th>Format</th>
+                        <th>Status Salin</th>
+                        <th>Tujuan</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbody-sortir-terpilih"></tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div id="foto-panel-cari" class="foto-subpanel" hidden>
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Cari Cepat File Foto (Binary Search)</h2>
+                  <p class="panel-desc">Engine C mengurutkan kode proyek dengan Insertion Sort lalu mencari secara biner dan menampilkan lokasi master serta tujuan</p>
+                </div>
+              </div>
+              <form id="form-cari-foto" class="inline-search-form" autocomplete="off">
+                <div class="form-group">
+                  <label for="select-cari-proyek" class="form-label">Proyek</label>
+                  <select id="select-cari-proyek" class="input-select" required></select>
+                </div>
+                <div class="form-group form-group-grow">
+                  <label for="input-cari-kode" class="form-label">Kode Foto</label>
+                  <input id="input-cari-kode" type="text" class="input-text mono" placeholder="Misal: 0155" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Cari di Engine C</button>
+              </form>
+              <div id="cari-result-box" class="search-result-box">
+                <div class="empty-state">Masukkan kode foto untuk menjalankan Binary Search pada proyek terpilih.</div>
+              </div>
+            </article>
+          </div>
+
+          <div id="foto-panel-ringkasan" class="foto-subpanel" hidden>
+            <article class="panel">
+              <div class="panel-header panel-header-wrap">
+                <div>
+                  <h2 class="panel-title">Ringkasan Folder &amp; Riwayat Sortir Proyek</h2>
+                  <p class="panel-desc">Rekap komposisi RAW/JPG, kuota selected edit, dan catatan sortir dari <code class="inline-code">data/hasil_sortir.txt</code></p>
+                </div>
+                <div class="inline-controls">
+                  <select id="select-ringkasan-proyek" class="input-select" aria-label="Pilih proyek ringkasan"></select>
+                  <button id="btn-muat-ringkasan" type="button" class="btn btn-secondary">Muat Ringkasan</button>
+                </div>
+              </div>
+              <div id="ringkasan-stats-grid" class="stat-strip-grid"></div>
+              <div class="subsection-title subsection-pad">Riwayat Penyortiran</div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Tanggal</th>
+                      <th>Filter</th>
+                      <th>Kode Unik</th>
+                      <th>Duplikat</th>
+                      <th>Cocok</th>
+                      <th>Tersalin Fisik</th>
+                      <th>Tidak Ditemukan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-riwayat-sortir">
+                    <tr><td colspan="7" class="table-empty">Pilih proyek untuk memuat riwayat sortir.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="view-editing" class="view-section" aria-label="Editing dan Revisi">
+          <div id="editing-alert-banner" class="alert-banner alert-crimson" hidden>
+            <div class="alert-banner-icon" aria-hidden="true">!</div>
+            <div class="alert-banner-content">
+              <div id="editing-alert-title" class="alert-banner-title">Validasi Pelunasan Engine C</div>
+              <div id="editing-alert-text" class="alert-banner-desc"></div>
+            </div>
+            <div class="alert-banner-actions">
+              <button type="button" class="btn btn-crimson-outline btn-sm" data-goto="keuangan">Buka Keuangan</button>
+              <button id="btn-dismiss-editing-alert" type="button" class="btn-icon-close" aria-label="Tutup peringatan">&times;</button>
+            </div>
+          </div>
+
+          <article id="editing-revisi-summary" class="panel panel-revisi-summary" hidden>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Ringkasan Revisi Tercatat</h2>
+                <p class="panel-desc">Status foto revisi diperbarui dan file fisik disalin ke <code class="inline-code">revisi_foto/</code></p>
+              </div>
+              <button id="btn-dismiss-revisi-summary" type="button" class="btn btn-ghost btn-sm">Tutup</button>
+            </div>
+            <div id="editing-revisi-summary-grid" class="stat-strip-grid"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header panel-header-wrap">
+              <div>
+                <div class="panel-title-row">
+                  <h2 class="panel-title">Antrean Editing &amp; Prioritas Deadline</h2>
+                  <span id="editing-count-badge" class="count-pill mono">0 antrean</span>
+                </div>
+                <p class="panel-desc">Diurutkan oleh engine C (Selection Sort deadline terdekat). Proyek belum lunas diblokir saat ditandai Selesai.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Klien &amp; Job</th>
+                    <th>Deadline</th>
+                    <th>Sisa Hari</th>
+                    <th>Indikator</th>
+                    <th>Tahap &amp; Stepper</th>
+                    <th>Revisi</th>
+                    <th>Status Bayar</th>
+                    <th class="col-actions">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-editing-antrean">
+                  <tr><td colspan="9" class="table-empty">Memuat antrean editing...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header panel-header-wrap">
+              <div>
+                <h2 class="panel-title">Riwayat Revisi Proyek</h2>
+                <p class="panel-desc">Catatan revisi klien beserta biaya tambahan revisi berbayar</p>
+              </div>
+              <div class="inline-controls">
+                <label for="select-riwayat-proyek" class="toolbar-label">Filter Proyek</label>
+                <select id="select-riwayat-proyek" class="input-select"></select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID Rev</th>
+                    <th>ID Proyek</th>
+                    <th>Revisi Ke</th>
+                    <th>Tanggal</th>
+                    <th>Kode Foto</th>
+                    <th>Biaya Revisi</th>
+                    <th>Catatan Klien</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-editing-riwayat">
+                  <tr><td colspan="7" class="table-empty">Memuat riwayat revisi...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="view-keuangan" class="view-section" aria-label="Pembayaran dan Keuangan">
+          <article class="panel">
+            <div class="panel-header panel-header-wrap">
+              <div>
+                <h2 class="panel-title">Status Pembayaran Klien</h2>
+                <p class="panel-desc">Pantau tagihan dasar, biaya revisi tambahan, pembayaran masuk, dan buat draf penagihan WhatsApp</p>
+              </div>
+              <div class="filter-pill-group" role="group" aria-label="Filter Status Pembayaran">
+                <button type="button" class="filter-pill is-active" data-pay-filter="0">Semua</button>
+                <button type="button" class="filter-pill" data-pay-filter="1">Belum Bayar</button>
+                <button type="button" class="filter-pill" data-pay-filter="2">DP/Sebagian</button>
+                <button type="button" class="filter-pill" data-pay-filter="3">Lunas</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Klien &amp; Job</th>
+                    <th>Biaya Dasar</th>
+                    <th>Biaya Revisi</th>
+                    <th>Total Tagihan</th>
+                    <th>Sudah Dibayar</th>
+                    <th>Sisa Tagihan</th>
+                    <th>Status</th>
+                    <th class="col-actions">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-keuangan-status">
+                  <tr><td colspan="9" class="table-empty">Memuat status pembayaran...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header panel-header-wrap">
+              <div>
+                <div class="panel-title-row">
+                  <h2 class="panel-title">Tagihan Tertunggak</h2>
+                  <span id="tunggakan-count-badge" class="count-pill mono">0 tagihan</span>
+                </div>
+                <p class="panel-desc">Diurutkan oleh Bubble Sort engine C dari sisa tagihan terbesar untuk prioritas follow-up</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nama Klien</th>
+                    <th>Jenis Job</th>
+                    <th>Progres Bayar</th>
+                    <th>Sudah Dibayar</th>
+                    <th>Sisa Tagihan</th>
+                    <th>Status Editing</th>
+                    <th class="col-actions">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-keuangan-tunggakan">
+                  <tr><td colspan="8" class="table-empty">Memuat daftar tunggakan...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header panel-header-wrap">
+              <div>
+                <h2 class="panel-title">Rekap Laporan Keuangan &amp; Riwayat Transaksi</h2>
+                <p class="panel-desc">Ringkasan omzet, uang masuk, piutang, dan catatan transaksi berdasarkan periode</p>
+              </div>
+              <form id="form-rekap-keuangan" class="inline-controls" autocomplete="off">
+                <select id="select-rekap-mode" class="input-select" aria-label="Mode rekap periode">
+                  <option value="1">Semua Periode</option>
+                  <option value="2">Bulan &amp; Tahun</option>
+                </select>
+                <div id="rekap-period-inputs" class="inline-controls" hidden>
+                  <input id="input-rekap-tahun" type="number" min="2000" max="2099" value="2026" class="input-text input-year mono" aria-label="Tahun">
+                  <select id="select-rekap-bulan" class="input-select" aria-label="Bulan">
+                    <option value="1">Januari</option>
+                    <option value="2">Februari</option>
+                    <option value="3">Maret</option>
+                    <option value="4">April</option>
+                    <option value="5">Mei</option>
+                    <option value="6">Juni</option>
+                    <option value="7">Juli</option>
+                    <option value="8">Agustus</option>
+                    <option value="9">September</option>
+                    <option value="10">Oktober</option>
+                    <option value="11">November</option>
+                    <option value="12" selected>Desember</option>
+                  </select>
+                </div>
+                <button id="btn-muat-rekap" type="submit" class="btn btn-secondary">Tampilkan</button>
+              </form>
+            </div>
+
+            <div id="rekap-summary-grid" class="stat-strip-grid"></div>
+
+            <div class="subsection-title subsection-pad">Riwayat Transaksi Pembayaran</div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID Trx</th>
+                    <th>ID Proyek</th>
+                    <th>Nama Klien</th>
+                    <th>Tanggal</th>
+                    <th>Nominal</th>
+                    <th>Metode</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-keuangan-transaksi">
+                  <tr><td colspan="6" class="table-empty">Memuat riwayat transaksi...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div id="modal-dialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title" class="modal-title"></h3>
+          <p id="modal-subtitle" class="modal-subtitle" hidden></p>
+        </div>
+        <button id="modal-close" type="button" class="btn-icon-close" aria-label="Tutup dialog">&times;</button>
+      </div>
+      <div id="modal-alert" class="modal-alert" hidden></div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="lightbox-backdrop" class="lightbox-backdrop" hidden>
+    <div id="lightbox-dialog" class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <div class="lightbox-header">
+        <div>
+          <h3 id="lightbox-title" class="lightbox-title">Lightbox Full-Res Preview</h3>
+          <div id="lightbox-meta" class="lightbox-meta mono">-</div>
+        </div>
+        <button id="lightbox-close" type="button" class="btn-darkroom-ghost" aria-label="Tutup pratinjau foto">Tutup (Esc)</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="Pratinjau foto resolusi penuh" width="960" height="640">
+      </div>
+      <div class="lightbox-footer">
+        <div class="lightbox-nav-group">
+          <button id="lightbox-prev" type="button" class="btn-darkroom-ghost">Frame Sebelumnya</button>
+          <button id="lightbox-next" type="button" class="btn-darkroom-ghost">Frame Berikutnya</button>
+        </div>
+        <button id="lightbox-toggle-pick" type="button" class="btn-honey">Pilih untuk Sortir</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="engine-drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="engine-drawer" class="engine-drawer" aria-label="Output Engine C" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-eyebrow mono">Runtime Inspector · program.exe</div>
+        <h3 class="drawer-title">Output Engine C Live</h3>
+      </div>
+      <button id="btn-close-engine" type="button" class="btn-icon-close btn-icon-close-dark" aria-label="Tutup panel">&times;</button>
+    </div>
+    <div class="drawer-controls">
+      <label for="select-engine-history" class="drawer-label">Riwayat Eksekusi (maks 15 panggilan)</label>
+      <select id="select-engine-history" class="drawer-select mono"></select>
+    </div>
+    <div class="drawer-meta">
+      <span id="engine-meta-endpoint" class="drawer-pill mono">-</span>
+      <span id="engine-meta-status" class="drawer-pill mono">-</span>
+    </div>
+    <div class="drawer-body">
+      <div class="console-block">
+        <div class="console-block-head">
+          <span class="console-label mono">STDIN DIKIRIM KE PROGRAM.EXE</span>
+        </div>
+        <pre id="engine-stdin" class="console-pre console-pre-sm mono">Belum ada perintah yang dikirim.</pre>
+      </div>
+      <div class="console-block console-block-grow">
+        <div class="console-block-head">
+          <span class="console-label mono">RAW STDOUT PROGRAM.EXE (80-COL)</span>
+          <button id="btn-copy-stdout" type="button" class="btn-darkroom-ghost">Salin Output</button>
+        </div>
+        <pre id="engine-stdout" class="console-pre mono">Belum ada output dari engine C.</pre>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
