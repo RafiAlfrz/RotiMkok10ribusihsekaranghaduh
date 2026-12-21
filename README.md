@@ -48,6 +48,7 @@
 
 **Navigasi Cepat:**
 [Arsitektur](#arsitektur-smart-c-dumb-ui) ·
+[Pratinjau Tampilan](#pratinjau-tampilan-aplikasi) ·
 [Fitur & Algoritma](#fitur-utama--pemetaan-algoritma) ·
 [Statistik & Model Data](#statistik-repositori--model-data) ·
 [Tim & Kontributor](#tim-pengembang--kontributor-group-9) ·
@@ -69,6 +70,69 @@
 | **Core Engine (100% Logika)** | `src/*.c`, `src/proyek.h` — **ISO C99 Murni** | Mengelola 4 `struct`, CRUD + *array shifting*, validasi bentrok & overload, 3 algoritma *Sorting* manual, 2 algoritma *Searching* manual, salin file biner, dan baca/tulis `data/*.txt`. Berjalan penuh di terminal CLI. |
 | **Thin Bridge Server** | `web/server.py` — **Python 3 Stdlib** | Server HTTP lokal (`http.server`) yang meneruskan aksi ke `program.exe` via `stdin`/`stdout`, menyediakan *OS Folder Picker* (`tkinter`), `os.scandir`, serta *thumbnail cache* aman (opsional Pillow). |
 | **Studio Web UI** | `web/index.html`, `style.css`, `app.js` — **Vanilla** | Antarmuka bertema *Studio Lightbox & Contact Sheet* dengan 0 framework eksternal dan 0 logika sorting/bisnis di JS — murni lapisan presentasi. |
+
+---
+
+## Pratinjau Tampilan Aplikasi
+
+Klik gambar mana saja untuk membuka pratinjau ukuran penuh. Seluruh data, urutan, indikator deadline, dan output terminal pada tangkapan layar berikut diproses langsung oleh `program.exe` (ISO C99).
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="assets/screenshots/01-dashboard.png">
+        <img src="assets/screenshots/01-dashboard.png" alt="Menu 01 — Dashboard Studio" width="100%" />
+      </a>
+      <br />
+      <strong>01 · Dashboard Studio</strong><br />
+      <sub>Banner overload, 4 kartu KPI, jadwal pemotretan terdekat, dan grafik peringatan deadline.</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="assets/screenshots/02-jadwal.png">
+        <img src="assets/screenshots/02-jadwal.png" alt="Menu 02 — Jadwal & Booking Job" width="100%" />
+      </a>
+      <br />
+      <strong>02 · Jadwal &amp; Booking Job</strong><br />
+      <sub>Daftar proyek terurut Bubble Sort, validasi anti-bentrok, reschedule, dan hapus <em>cascade</em>.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="assets/screenshots/03-sortir-foto.png">
+        <img src="assets/screenshots/03-sortir-foto.png" alt="Menu 03 — Sortir File Foto & Contact Sheet" width="100%" />
+      </a>
+      <br />
+      <strong>03 · Sortir File Foto &amp; Contact Sheet</strong><br />
+      <sub>Koneksi folder eksternal, 6 mode sort C, seleksi frame JPG/RAW, dan sortir otomatis + salin fisik.</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="assets/screenshots/04-editing-revisi.png">
+        <img src="assets/screenshots/04-editing-revisi.png" alt="Menu 04 — Progres Editing, Deadline & Revisi" width="100%" />
+      </a>
+      <br />
+      <strong>04 · Editing, Deadline &amp; Revisi</strong><br />
+      <sub>Antrean prioritas Selection Sort, stepper tahap editing, proteksi belum lunas, dan riwayat revisi.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="assets/screenshots/05-keuangan.png">
+        <img src="assets/screenshots/05-keuangan.png" alt="Menu 05 — Pembayaran, Tagihan & Draf WA" width="100%" />
+      </a>
+      <br />
+      <strong>05 · Pembayaran, Tagihan &amp; Draf WA</strong><br />
+      <sub>Filter status bayar, daftar tunggakan Bubble Sort descending, draf penagihan WA, dan rekap keuangan.</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="assets/screenshots/06-engine-c-live.png">
+        <img src="assets/screenshots/06-engine-c-live.png" alt="Runtime Inspector — Output Engine C Live" width="100%" />
+      </a>
+      <br />
+      <strong>06 · Output Engine C Live (Runtime Inspector)</strong><br />
+      <sub>Bukti real-time pengiriman <code>stdin</code> dan raw <code>stdout</code> 80-kolom dari <code>program.exe</code> di setiap aksi UI.</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -198,13 +262,52 @@ erDiagram
 
 <div align="center">
 
-<!-- Live Contributors Avatar Wall (auto-updates from GitHub commits) -->
-<a href="https://github.com/RafiAlfrz/RotiMkok10ribusihsekaranghaduh/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=RafiAlfrz/RotiMkok10ribusihsekaranghaduh&columns=4&anon=0" alt="Live Contributors Group 9" />
-</a>
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <a href="https://github.com/agusnandaseek">
+        <img src="https://github.com/agusnandaseek.png?size=160" width="96" alt="I Putu Agus Nanda Pratama" />
+        <br />
+        <sub><b>I Putu Agus Nanda Pratama</b></sub>
+      </a>
+      <br />
+      <code>@agusnandaseek</code><br />
+      <sub>NIM <code>3002762624</code> · Core &amp; Web Bridge</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://github.com/RafiAlfrz">
+        <img src="https://github.com/RafiAlfrz.png?size=160" width="96" alt="Rafi Achmad Alfarezi" />
+        <br />
+        <sub><b>Rafi Achmad Alfarezi</b></sub>
+      </a>
+      <br />
+      <code>@RafiAlfrz</code><br />
+      <sub>NIM <code>3002857066</code> · Jadwal &amp; Booking</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://github.com/SenzuMakanNasi">
+        <img src="https://github.com/SenzuMakanNasi.png?size=160" width="96" alt="Rio Fernando" />
+        <br />
+        <sub><b>Rio Fernando</b></sub>
+      </a>
+      <br />
+      <code>@SenzuMakanNasi</code><br />
+      <sub>NIM <code>3002760594</code> · Sortir File Foto</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://github.com/Razoruner">
+        <img src="https://github.com/Razoruner.png?size=160" width="96" alt="Michael Tjondro Suharto" />
+        <br />
+        <sub><b>Michael Tjondro Suharto</b></sub>
+      </a>
+      <br />
+      <code>@Razoruner</code><br />
+      <sub>NIM <code>3002799330</code> · Editing &amp; Keuangan</sub>
+    </td>
+  </tr>
+</table>
 
-<br />
-<sub><em>Widget kontributor di atas terhubung live ke GitHub API — avatar setiap anggota muncul otomatis setelah Pull Request masing-masing di-merge ke <code>main</code>.</em></sub>
+<sub>Lihat grafik kontribusi lengkap di <a href="https://github.com/RafiAlfrz/RotiMkok10ribusihsekaranghaduh/graphs/contributors">GitHub Insights · Contributors</a>.</sub>
 
 </div>
 
@@ -214,8 +317,8 @@ erDiagram
 | :--- | :---: | :--- | :--- |
 | **I Putu Agus Nanda Pratama**<br>[`@agusnandaseek`](https://github.com/agusnandaseek) | `3002762624` | **Tech Lead · Core & Web Bridge**<br>`feature/core-dashboard`<br>`feature/web-bridge-ui` | `src/proyek.h`, `src/penyimpanan.c`, `src/main.c`, `data/*.txt`, `web/*`, `assets/*`, `README.md` |
 | **Rafi Achmad Alfarezi**<br>[`@RafiAlfrz`](https://github.com/RafiAlfrz) | `3002857066` | **Repo Owner · Jadwal & Booking**<br>`feature/jadwal-booking` | `src/jadwal.c` (Menu 2 — CRUD jadwal, cek bentrok, overload, Bubble Sort, hapus cascade) |
-| **Rio Fernando** | `3002760594` | **Manajemen & Sortir Foto**<br>`feature/sortir-foto` | `src/foto.c`, `foto_master/*` (Menu 3 — 6 mode sort, batch import, sortir otomatis + salin fisik, Binary Search) |
-| **Michael Tjondro Suharto** | `3002799330` | **Editing, Revisi & Keuangan**<br>`feature/editing-keuangan` | `src/editing.c`, `src/keuangan.c` (Menu 4 — Selection Sort deadline, proteksi lunas, revisi berbayar; Menu 5 — pembayaran, draf WA, rekap) |
+| **Rio Fernando**<br>[`@SenzuMakanNasi`](https://github.com/SenzuMakanNasi) | `3002760594` | **Manajemen & Sortir Foto**<br>`feature/sortir-foto` | `src/foto.c` (Menu 3 — 6 mode sort, batch import, sortir otomatis + salin fisik, Binary Search) |
+| **Michael Tjondro Suharto**<br>[`@Razoruner`](https://github.com/Razoruner) | `3002799330` | **Editing, Revisi & Keuangan**<br>`feature/editing-keuangan` | `src/editing.c`, `src/keuangan.c` (Menu 4 — Selection Sort deadline, proteksi lunas, revisi berbayar; Menu 5 — pembayaran, draf WA, rekap) |
 
 ---
 
@@ -226,7 +329,8 @@ erDiagram
 
 ```text
 manajemen-fotografer/
-├── assets/                   # Aset visual Animated SVG khusus tema LensaDesk untuk README GitHub
+├── assets/                   # Aset visual Animated SVG & dokumentasi tangkapan layar aplikasi untuk README GitHub
+│   ├── screenshots/          # Tangkapan layar 5 modul utama Web UI & Runtime Inspector Output Engine C Live
 │   ├── lensadesk-hero.svg
 │   ├── lensadesk-architecture.svg
 │   └── lensadesk-footer.svg
